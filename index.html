@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tối ưu hóa SEO --><title>Nguyễn Văn A - Portfolio Kỹ Sư Phần Mềm Junior Nâng Cấp</title>
+    <meta name="description" content="Portfolio cá nhân hiện đại và sinh động của Nguyễn Văn A, Kỹ sư Lập trình Phần mềm Junior. Đầy đủ Hard Skills, Soft Skills, Học vấn và Dự án có Video Demo.">
+    <meta name="keywords" content="Portfolio, Kỹ sư Phần mềm, Lập trình viên, Junior Developer, React, Node.js, Soft Skills, Học vấn">
+    <!-- Liên kết Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Liên kết Icon (Lucide Icons) --><script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Thư viện ScrollReveal cho hiệu ứng động khi cuộn trang --><script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        /* Tùy chỉnh màu sắc Tailwind (Đơn giản hóa với Inter) */
+        :root {
+            --primary-color: #3b82f6; /* Blue-500 */
+            --secondary-color: #1f2937; /* Gray-800 */
+            --accent-color: #fbbf24; /* Amber-400 */
+        }
+
+        /* Thiết lập font Inter mặc định */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f9fafb; /* Light Gray Background */
+        }
+
+        /* Hiệu ứng mượt mà cho các phần */
+        section {
+            padding: 4.5rem 0;
+        }
+        
+        /* CSS cho thanh điều hướng dính */
+        .navbar-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            background-color: #ffffff;
+        }
+
+        /* Tùy chỉnh hover card dự án */
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-overlay {
+            transition: all 0.4s ease-in-out;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* Định nghĩa animation cho nút */
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Timeline cho phần Học vấn */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #e5e7eb; /* Gray-200 */
+            margin-left: -2px;
+            @media (max-width: 768px) {
+                left: 0;
+            }
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        .timeline-item-content {
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-item-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6; /* Blue-500 */
+            border-radius: 50%;
+            border: 4px solid #f9fafb;
+            top: 15px;
+            z-index: 10;
+        }
+        /* Căn chỉnh trái/phải cho desktop */
+        @media (min-width: 768px) {
+            .timeline-item:nth-child(odd) .timeline-item-content {
+                margin-left: 50%;
+            }
+            .timeline-item:nth-child(odd) .timeline-item-content::before {
+                left: calc(50% - 10px);
+            }
+            .timeline-item:nth-child(even) .timeline-item-content {
+                margin-right: 50%;
+                text-align: right;
+            }
+            .timeline-item:nth-child(even) .timeline-item-content::before {
+                right: calc(50% - 10px);
+                left: auto;
+            }
+        }
+        /* Căn chỉnh cho mobile */
+        @media (max-width: 767px) {
+            .timeline-item:nth-child(odd) .timeline-item-content,
+            .timeline-item:nth-child(even) .timeline-item-content {
+                margin-left: 30px;
+                margin-right: 0;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd) .timeline-item-content::before,
+            .timeline-item:nth-child(even) .timeline-item-content::before {
+                left: -32px;
+                top: 15px;
+            }
+            .timeline::before {
+                left: 0;
+            }
+        }
+
+        /* Thêm hình nền bắt mắt, hiện đại, công nghệ */
+        .background-tech {
+            background-color: #1a202c; /* Màu nền fallback */
+            background-image: 
+                linear-gradient(to right bottom, rgba(30, 41, 59, 0.8), rgba(29, 78, 216, 0.7)), /* Lớp phủ gradient */
+                url('https://source.unsplash.com/1600x900/?abstract,technology,code') ; /* Hình ảnh công nghệ từ Unsplash */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Giữ hình nền cố định khi cuộn */
+            color: #f9fafb; /* Màu chữ sáng trên nền tối */
+        }
+        /* Điều chỉnh màu chữ cụ thể cho các phần tử trong background-tech */
+        .background-tech h1, .background-tech h2, .background-tech h3, .background-tech p {
+            color: #f9fafb;
+        }
+        .background-tech .text-blue-600 { /* Giữ màu xanh cho text-blue-600 */
+            color: #93c5fd; /* Light blue for contrast */
+        }
+        .background-tech .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .background-tech .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .background-tech .bg-gray-700 { /* Nút thứ cấp trong hero */
+            background-color: #4b5563;
+        }
+        .background-tech .bg-gray-700:hover {
+            background-color: #374151;
+        }
+
+        /* Điều chỉnh màu nền form liên hệ trên nền tối */
+        .background-tech #contact-form {
+            background-color: rgba(31, 41, 55, 0.9); /* Nền form hơi trong suốt */
+        }
+        .background-tech #contact-form input,
+        .background-tech #contact-form textarea {
+            background-color: rgba(55, 65, 81, 0.8); /* Input background */
+            border-color: rgba(75, 85, 99, 0.7); /* Input border */
+        }
+        .background-tech #contact-form label {
+            color: #d1d5db; /* Label color */
+        }
+        .background-tech #form-message {
+            background-color: rgba(16, 185, 129, 0.2); /* Nền thông báo thành công */
+            color: #34d399; /* Chữ thông báo thành công */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Thanh Điều Hướng (Navigation Menu) --><header id="navbar" class="bg-white transition-all duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-blue-600 hover:text-blue-800 transition duration-300">
+                My Portfolio
+            </a>
+            
+            <!-- Menu cho Mobile --><button id="menu-button" class="lg:hidden text-gray-700 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            
+            <!-- Menu cho Desktop --><ul id="nav-links" class="hidden lg:flex space-x-6">
+                <li><a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">Giới Thiệu</a></li>
+                <li><a href="#education" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">Học Vấn</a></li>
+                <li><a href="#skills" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">Kỹ Năng</a></li>
+                <li><a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">Dự Án</a></li>
+                <li><a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">Liên Hệ</a></li>
+            </ul>
+        </nav>
+
+        <!-- Menu Mobile Overlay --><div id="mobile-menu" class="lg:hidden hidden fixed inset-0 bg-white z-50 p-6">
+            <div class="flex justify-end">
+                <button id="close-menu-button" class="text-gray-700 focus:outline-none">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <ul class="flex flex-col space-y-4 mt-8 text-center">
+                <li><a href="#home" class="text-xl text-gray-700 hover:text-blue-600 font-medium transition duration-300 mobile-nav-item">Giới Thiệu</a></li>
+                <li><a href="#education" class="text-xl text-gray-700 hover:text-blue-600 font-medium transition duration-300 mobile-nav-item">Học Vấn</a></li>
+                <li><a href="#skills" class="text-xl text-gray-700 hover:text-blue-600 font-medium transition duration-300 mobile-nav-item">Kỹ Năng</a></li>
+                <li><a href="#projects" class="text-xl text-gray-700 hover:text-blue-600 font-medium transition duration-300 mobile-nav-item">Dự Án</a></li>
+                <li><a href="#contact" class="text-xl text-gray-700 hover:text-blue-600 font-medium transition duration-300 mobile-nav-item">Liên Hệ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Phần Giới Thiệu (Hero) --><section id="home" class="pt-24 md:pt-32 background-tech">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-12">
+                <!-- Nội dung giới thiệu --><div class="md:w-1/2 text-center md:text-left reveal-left">
+                    <p class="text-xl text-blue-600 font-semibold mb-2">Xin chào, tôi là</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                        Mr Dinh Vo
+                    </h1>
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-6">
+                        Kỹ Sư Lập Trình Phần Mềm Junior
+                    </h2>
+                    <p class="text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                        Tốt nghiệp loại Giỏi chuyên ngành Kỹ thuật Phần mềm. Đam mê xây dựng các ứng dụng web hiệu suất cao với **React, Node.js và TypeScript**. Sẵn sàng mang nhiệt huyết, khả năng học hỏi nhanh và tư duy giải quyết vấn đề vào công ty bạn.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="btn-primary inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition duration-300">
+                            Xem Dự Án Của Tôi
+                        </a>
+                        <a href="#contact" class="btn-primary inline-block bg-gray-700 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-800 transition duration-300">
+                            Liên Hệ
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ảnh chân dung chuyên nghiệp --><div class="md:w-1/2 flex justify-center reveal-right">
+                    <!-- Sử dụng placeholder cho ảnh chân dung chuyên nghiệp --><div class="w-64 h-64 sm:w-80 sm:h-80 bg-gray-300 rounded-full flex items-center justify-center overflow-hidden border-4 border-blue-500 shadow-2xl">
+                        <!-- Placeholder Image --><img src="./avata.png" 
+                             alt="Ảnh chân dung chuyên nghiệp Nguyễn Văn A"
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Phần Học Vấn (Education) - NEW --><section id="education" class="bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 reveal-top">Học Vấn & Quá Trình Phát Triển</h2>
+                <p class="text-xl text-gray-600 mb-12 reveal-top">Nền tảng kiến thức vững chắc cho sự nghiệp lập trình.</p>
+
+                <div class="max-w-4xl mx-auto timeline">
+                    
+                    <!-- Mục 1: Đại học --><div class="timeline-item reveal-left">
+                        <div class="timeline-item-content">
+                            <span class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">2021 - 2025</span>
+                            <h3 class="text-xl font-bold text-gray-900">Kỹ sư Kỹ thuật Phần mềm</h3>
+                            <p class="text-lg font-medium text-gray-700">Đại học Bách Khoa TP.HCM</p>
+                            <p class="text-sm text-gray-500 mt-1">GPA: 3.5/4.0 | Xếp loại: Giỏi</p>
+                            <p class="text-base text-gray-600 mt-3">Tập trung vào phát triển ứng dụng Web, Cấu trúc Dữ liệu và Giải thuật, và Quản lý Dự án Agile.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mục 2: Dự án tốt nghiệp / Khóa học chuyên sâu --><div class="timeline-item reveal-right">
+                        <div class="timeline-item-content">
+                            <span class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">2024</span>
+                            <h3 class="text-xl font-bold text-gray-900">Khóa học Full-stack MERN Stack Chuyên sâu</h3>
+                            <p class="text-lg font-medium text-gray-700">Udemy/Coursera (Tự học)</p>
+                            <p class="text-sm text-gray-500 mt-1">Chứng chỉ Hoàn thành</p>
+                            <p class="text-base text-gray-600 mt-3">Nắm vững các best practices trong phát triển Microservices và tối ưu hiệu suất cơ sở dữ liệu MongoDB.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Mục 3: Học bổng/Giải thưởng --><div class="timeline-item reveal-left">
+                        <div class="timeline-item-content">
+                            <span class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">2023</span>
+                            <h3 class="text-xl font-bold text-gray-900">Giải Ba Cuộc thi Hackathon</h3>
+                            <p class="text-lg font-medium text-gray-700">Hackathon Sinh viên Công nghệ</p>
+                            <p class="text-sm text-gray-500 mt-1">Đồng sáng lập dự án ứng dụng quản lý thời gian</p>
+                            <p class="text-base text-gray-600 mt-3">Áp dụng kiến thức về API RESTful và thiết kế UX/UI trong thời gian ngắn, thể hiện khả năng làm việc nhóm hiệu quả.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Phần Kỹ Năng (Skills: Hard, Soft, English) --><section id="skills" class="bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 reveal-top">Kỹ Năng & Năng Lực Toàn Diện</h2>
+                <p class="text-xl text-gray-600 mb-12 reveal-top">Các kỹ năng chuyên môn, kỹ năng mềm và trình độ ngoại ngữ.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Cột 1: Hard Skills (Kỹ Năng Chuyên Môn) --><div class="bg-white p-8 rounded-xl shadow-xl reveal-left">
+                        <i data-lucide="wrench" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Kỹ Năng Chuyên Môn</h3>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="bg-blue-600 text-white px-4 py-1.5 rounded-full font-semibold">React.js</span>
+                            <span class="bg-gray-700 text-white px-4 py-1.5 rounded-full font-semibold">Node.js</span>
+                            <span class="bg-blue-600 text-white px-4 py-1.5 rounded-full font-semibold">TypeScript</span>
+                            <span class="bg-gray-700 text-white px-4 py-1.5 rounded-full font-semibold">Tailwind CSS</span>
+                            <span class="bg-blue-600 text-white px-4 py-1.5 rounded-full font-semibold">REST API</span>
+                            <span class="bg-gray-700 text-white px-4 py-1.5 rounded-full font-semibold">Git/CI/CD</span>
+                        </div>
+                    </div>
+
+                    <!-- Cột 2: Soft Skills (Kỹ Năng Mềm) --><div class="bg-white p-8 rounded-xl shadow-xl reveal-top">
+                        <i data-lucide="users-2" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Kỹ Năng Mềm</h3>
+                        <ul class="text-left space-y-3 text-lg text-gray-700">
+                            <li class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Tư duy Phân tích & Giải quyết vấn đề
+                            </li>
+                            <li class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Tinh thần Hợp tác & Làm việc nhóm (Agile)
+                            </li>
+                            <li class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Khả năng Tự học & Nghiên cứu Công nghệ mới
+                            </li>
+                            <li class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Quản lý thời gian & Cải tiến liên tục
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cột 3: English Proficiency (Trình độ Tiếng Anh) --><div class="bg-white p-8 rounded-xl shadow-xl reveal-right">
+                        <i data-lucide="globe" class="w-10 h-10 mx-auto mb-4 text-blue-600"></i>
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Trình độ Tiếng Anh</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-xl mb-1">TOEIC 850</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">Đủ khả năng đọc hiểu tài liệu chuyên ngành, giao tiếp cơ bản.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-xl mb-1">Kỹ năng Viết Code Comments & Docs</h4>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">Sử dụng Tiếng Anh chuyên nghiệp trong code.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Phần Dự Án (Projects) - Cập nhật Video Demo --><section id="projects" class="bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 reveal-top">Các Dự Án Đã Thực Hiện</h2>
+                <p class="text-xl text-gray-600 mb-12 reveal-top">Minh chứng cho khả năng lập trình và khả năng trình bày sản phẩm.</p>
+
+                <!-- Dự án được hiển thị bằng Grid Layout --><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Dự án mẫu 1 --><div class="project-card relative bg-gray-50 rounded-xl shadow-lg overflow-hidden reveal-zoom">
+                        <img src="https://placehold.co/600x337/1f2937/ffffff?text=Video+Demo+E-Commerce" 
+                             alt="Demo Dự án E-commerce" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Nền Tảng E-commerce (MERN Stack)</h3>
+                            <p class="text-gray-600 mb-4 text-sm">Xây dựng ứng dụng mua sắm B2C hoàn chỉnh với payment gateway, quản lý tồn kho và hệ thống đánh giá.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium mb-4 justify-center">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">React</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Node/Express</span>
+                            </div>
+                            <!-- Overlay khi hover --><div class="project-overlay absolute inset-0 bg-blue-600 bg-opacity-95 flex flex-col items-center justify-center p-6 text-white">
+                                <h4 class="text-2xl font-bold mb-4">Chi Tiết Dự Án</h4>
+                                <a href="https://youtube.com/your-video-link-1" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline mb-3">
+                                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    <span>Xem Video Demo</span>
+                                </a>
+                                <a href="https://github.com/yourusername/ecommerce-repo" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                    <span>GitHub Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dự án mẫu 2 --><div class="project-card relative bg-gray-50 rounded-xl shadow-lg overflow-hidden reveal-zoom">
+                        <img src="https://placehold.co/600x337/1f2937/ffffff?text=Video+Demo+Blog+Platform" 
+                             alt="Demo Dự án Blog Cá nhân" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Blog Cá Nhân (Next.js & Tailwind)</h3>
+                            <p class="text-gray-600 mb-4 text-sm">Nền tảng blog tĩnh hiệu suất cao, tối ưu SEO. Tích hợp CMS headless (ví dụ: Strapi) để quản lý nội dung.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium mb-4 justify-center">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Next.js</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Tailwind CSS</span>
+                            </div>
+                            <!-- Overlay khi hover --><div class="project-overlay absolute inset-0 bg-blue-600 bg-opacity-95 flex flex-col items-center justify-center p-6 text-white">
+                                <h4 class="text-2xl font-bold mb-4">Chi Tiết Dự Án</h4>
+                                <a href="https://youtube.com/your-video-link-2" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline mb-3">
+                                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    <span>Xem Video Demo</span>
+                                </a>
+                                <a href="https://github.com/yourusername/blog-repo" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                    <span>GitHub Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dự án mẫu 3 --><div class="project-card relative bg-gray-50 rounded-xl shadow-lg overflow-hidden reveal-zoom">
+                        <img src="https://placehold.co/600x337/1f2937/ffffff?text=Video+Demo+Task+Manager" 
+                             alt="Demo Dự án Task Manager" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">Ứng Dụng Quản Lý Công Việc (TypeScript)</h3>
+                            <p class="text-gray-600 mb-4 text-sm">Ứng dụng Task Manager sử dụng TypeScript để đảm bảo tính an toàn. Áp dụng các thư viện state management hiện đại (Zustand).</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-medium mb-4 justify-center">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">TypeScript</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Zustand</span>
+                            </div>
+                            <!-- Overlay khi hover --><div class="project-overlay absolute inset-0 bg-blue-600 bg-opacity-95 flex flex-col items-center justify-center p-6 text-white">
+                                <h4 class="text-2xl font-bold mb-4">Chi Tiết Dự Án</h4>
+                                <a href="https://youtube.com/your-video-link-3" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline mb-3">
+                                    <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    <span>Xem Video Demo</span>
+                                </a>
+                                <a href="https://github.com/yourusername/taskmanager-repo" target="_blank" class="flex items-center space-x-2 font-semibold hover:underline">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                    <span>GitHub Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="mt-12 text-lg text-gray-700 reveal-bottom">Vui lòng truy cập <a href="https://github.com/yourusername" target="_blank" class="text-blue-600 font-semibold hover:underline">GitHub</a> và các liên kết video để hiểu rõ hơn về cách tôi triển khai code.</p>
+            </div>
+        </section>
+
+        <!-- 6. Phần Người Xem Nói Về Tôi (Testimonials) - NEW --><section id="testimonials" class="bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 reveal-top">Người Xem Nói Về Tôi</h2>
+                <p class="text-xl text-gray-600 mb-12 reveal-top">Đánh giá từ giảng viên và đồng nghiệp.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    
+                    <!-- Lời chứng thực 1 --><div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-600 reveal-left">
+                        <i data-lucide="quote" class="w-8 h-8 text-blue-500 mb-3"></i>
+                        <p class="italic text-gray-700 mb-4">"A là một sinh viên có tư duy logic xuất sắc. Đặc biệt ấn tượng với khả năng tự nghiên cứu và áp dụng công nghệ mới vào đồ án tốt nghiệp."</p>
+                        <p class="font-bold text-gray-900">- PGS. TS. Trần B</p>
+                        <p class="text-sm text-gray-500">Giảng viên hướng dẫn, ĐH Bách Khoa</p>
+                    </div>
+
+                    <!-- Lời chứng thực 2 --><div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-blue-600 reveal-right">
+                        <i data-lucide="quote" class="w-8 h-8 text-blue-500 mb-3"></i>
+                        <p class="italic text-gray-700 mb-4">"Trong quá trình làm dự án nhóm, A luôn là người chủ động giải quyết các vấn đề kỹ thuật phức tạp và thúc đẩy tiến độ. Kỹ năng làm việc nhóm rất chuyên nghiệp."</p>
+                        <p class="font-bold text-gray-900">- Lê C</p>
+                        <p class="text-sm text-gray-500">Đồng nghiệp dự án cuối khóa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Phần Sở Thích (Hobbies) - NEW --><section id="hobbies" class="bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-900 reveal-top">Sở Thích Cá Nhân</h2>
+                <p class="text-xl text-gray-600 mb-12 reveal-top">Phát triển toàn diện giúp tôi cân bằng và sáng tạo hơn trong công việc.</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                    <!-- Sở thích 1: Bóng đá --><div class="p-6 bg-gray-50 rounded-xl shadow-md reveal-bottom">
+                        <i data-lucide="football" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Bóng Đá</h3>
+                        <p class="text-sm text-gray-600">Thành viên đội bóng khoa. Giúp tăng tinh thần đồng đội và chiến thuật.</p>
+                    </div>
+                    <!-- Sở thích 2: Chạy bộ --><div class="p-6 bg-gray-50 rounded-xl shadow-md reveal-bottom">
+                        <i data-lucide="walk" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Chạy Bộ</h3>
+                        <p class="text-sm text-gray-600">Duy trì thể lực và sự tập trung, giúp giải tỏa áp lực khi code.</p>
+                    </div>
+                    <!-- Sở thích 3: Đọc sách --><div class="p-6 bg-gray-50 rounded-xl shadow-md reveal-bottom">
+                        <i data-lucide="book-open" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Sách Công Nghệ</h3>
+                        <p class="text-sm text-gray-600">Luôn cập nhật kiến thức về Clean Code, DDD và kiến trúc phần mềm.</p>
+                    </div>
+                    <!-- Sở thích 4: Du lịch --><div class="p-6 bg-gray-50 rounded-xl shadow-md reveal-bottom">
+                        <i data-lucide="plane" class="w-10 h-10 mx-auto mb-3 text-blue-600"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Du Lịch</h3>
+                        <p class="text-sm text-gray-600">Khám phá và học hỏi từ các nền văn hóa khác nhau.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Phần Liên Hệ (Contact) --><section id="contact" class="background-tech text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-center reveal-top">Liên Hệ Với Tôi</h2>
+                <p class="text-xl text-gray-300 mb-12 text-center reveal-top">Tôi sẵn sàng thảo luận về các cơ hội làm việc.</p>
+
+                <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Thông tin liên hệ nhanh --><div class="space-y-8 reveal-left">
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="mail" class="w-6 h-6 text-blue-400 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold">Email</h3>
+                                <p class="text-gray-300">nguyenvana.dev@email.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-blue-400 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-semibold">Điện Thoại</h3>
+                                <p class="text-gray-300">(+84) 90 123 4567</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Liên kết Mạng xã hội chuyên nghiệp --><h3 class="text-xl font-semibold pt-4">Mạng Xã Hội</h3>
+                        <div class="flex space-x-6">
+                            <a href="https://linkedin.com/in/yourusername" target="_blank" class="text-gray-300 hover:text-blue-400 transition duration-300">
+                                <i data-lucide="linkedin" class="w-8 h-8"></i>
+                            </a>
+                            <a href="https://github.com/yourusername" target="_blank" class="text-gray-300 hover:text-blue-400 transition duration-300">
+                                <i data-lucide="github" class="w-8 h-8"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Form Liên Hệ --><form id="contact-form" class="bg-gray-700 p-8 rounded-xl shadow-xl reveal-right">
+                        <h3 class="text-2xl font-bold mb-6">Gửi Tin Nhắn</h3>
+                        
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Tên của bạn</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-600 bg-gray-800 text-white rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-600 bg-gray-800 text-white rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Lời nhắn</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-600 bg-gray-800 text-white rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 shadow-lg transition duration-300">
+                            Gửi
+                        </button>
+
+                        <div id="form-message" class="mt-4 text-center hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer --><footer class="bg-gray-900 text-gray-400 py-6 mt-0">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2025 Nguyễn Văn A. Thiết kế và phát triển bởi Nguyễn Văn A. | Tối ưu hóa SEO.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript cho tương tác và hiệu ứng --><script>
+        // Cập nhật tất cả các icon Lucide
+        lucide.createIcons();
+
+        // 1. Logic cho Thanh Điều Hướng "Sticky"
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-sticky');
+            } else {
+                navbar.classList.remove('navbar-sticky');
+            }
+        });
+
+        // 2. Logic Menu Mobile
+        const menuButton = document.getElementById('menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Đóng menu khi click vào một liên kết trên mobile
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Khởi tạo ScrollReveal cho Hiệu ứng động
+        ScrollReveal({ 
+            reset: false, // Thay đổi thành false để hiệu ứng chỉ chạy một lần
+            distance: '60px',
+            duration: 1000,
+            delay: 100,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)'
+        });
+
+        // Thiết lập hiệu ứng cho các phần tử
+        ScrollReveal().reveal('.reveal-top', { origin: 'top' });
+        ScrollReveal().reveal('.reveal-bottom', { origin: 'bottom' });
+        ScrollReveal().reveal('.reveal-left', { origin: 'left' });
+ScrollReveal().reveal('.reveal-right', { origin: 'right' });
+        ScrollReveal().reveal('.reveal-zoom', { scale: 0.95, interval: 100 });
+        
+        // 4. Logic Form Liên Hệ (Sử dụng cách thay thế alert/confirm)
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            formMessage.textContent = 'Cảm ơn bạn! Tin nhắn của bạn đã được gửi thành công. Tôi sẽ phản hồi sớm nhất có thể.';
+            formMessage.classList.remove('hidden', 'text-red-500', 'bg-red-100');
+            formMessage.classList.add('text-green-400', 'bg-gray-700', 'p-3', 'rounded-lg');
+            
+            contactForm.reset();
+
+            // Tự động ẩn thông báo sau 5 giây
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+
+            console.log("Dữ liệu form được gửi. (Mô phỏng thành công)");
+        });
+
+    </script>
+</body>
+</html>
